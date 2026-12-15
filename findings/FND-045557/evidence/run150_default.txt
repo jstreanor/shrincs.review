@@ -1,0 +1,82 @@
+Run 1: 150 s interval, default announcement rate, node 1 is node 0's inbound peer
+bitcoind built from shrincsnet/bitcoin-dev d8b78453361927175ce9c3c4465bd9294659f26a (subversion /Satoshi:32.1.0/), chain signet,
+two nodes on loopback, clean data directories. Run by the orchestrating agent, 2026-12-15 UTC.
+command: inv_rate_signet.py --blocktime 150 --blocks 4
+test started 2026-12-15T23:02:48.911221Z; exit code 0 at 2026-12-15T23:15:22Z
+node 0 options: -signetchallenge=51 -testactivationheight=p2mr@1 -debug=net -debug=cmpctblock -signetblocktime=150
+node 1 options: -signetchallenge=51 -testactivationheight=p2mr@1 -debug=net -debug=cmpctblock -signetblocktime=150
+node 0 sees node 1 as: inbound peer
+spend: signature item 549 B, transaction 735 B, 1017 WU, vsize 255; real signed SHRINCS spend accepted by testmempoolaccept: True;
+       the 3931 transactions fed per interval are standard P2MR spends of exactly that size and weight (fillers, no signature)
+interval between blocks (wall clock, requested): 150 s
+
+Per block. 'known' = transactions of the coming block in node 1's mempool about 6 s before the interval ends;
+'requested' = transactions node 1 asked for with GETBLOCKTXN to rebuild the compact block (from node 1's log).
+
+block height  txs   bytes    weight   slot_s  fed_to_node0  known_by_node1  from_mempool  requested  requested_bytes  blocktxn_bytes_received
+    1    103  3932 2889514  3998635   161.6          3931            2470          2681       1250           918750                   918809
+    2    104  3932 2889514  3998635   153.5          3931            1847          1847       2084          1531740                  1531799
+    3    105  3932 2889514  3998635   150.3          3931            1984          1984       1947          1431045                  1431104
+    4    106  3932 2889514  3998635   150.7          3931            1975          1975       1956          1437660                  1437719
+
+mempools after the last block: node 0 0, node 1 0
+
+node 1 log, compact-block lines for the blocks above:
+  2026-12-15T23:08:02.263256Z [msghand] [net_processing.cpp:3834] [ProcessMessage] [net] received: cmpctblock (23825 bytes) peer=0
+  2026-12-15T23:08:02.264525Z [msghand] [net.cpp:4196] [PushMessage] [net] sending getblocktxn (1287 bytes) peer=0
+  2026-12-15T23:08:02.296346Z [msghand] [net_processing.cpp:3834] [ProcessMessage] [net] received: blocktxn (918785 bytes) peer=0
+  2026-12-15T23:08:02.301366Z [msghand] [blockencodings.cpp:225] [FillBlock] [cmpctblock] Successfully reconstructed block 0000017ae08639abcbf84b118513c3e15b51d24b370a7ba3bc632270879979a8 with 1 txn prefilled, 2681 txn from mempool (incl at least 0 from extra pool) and 1250 txn (918750 bytes) requested
+  2026-12-15T23:10:24.113040Z [msghand] [net_processing.cpp:3834] [ProcessMessage] [net] received: cmpctblock (23825 bytes) peer=0
+  2026-12-15T23:10:24.114147Z [msghand] [net.cpp:4196] [PushMessage] [net] sending getblocktxn (2119 bytes) peer=0
+  2026-12-15T23:10:24.166774Z [msghand] [net_processing.cpp:3834] [ProcessMessage] [net] received: blocktxn (1531775 bytes) peer=0
+  2026-12-15T23:10:24.174914Z [msghand] [blockencodings.cpp:225] [FillBlock] [cmpctblock] Successfully reconstructed block 0000034a915a857d30cb26a6cf51174977e48eb8cc4c2f10d1fd75b68d915a58 with 1 txn prefilled, 1847 txn from mempool (incl at least 0 from extra pool) and 2084 txn (1531740 bytes) requested
+  2026-12-15T23:12:50.942169Z [msghand] [net_processing.cpp:3834] [ProcessMessage] [net] received: cmpctblock (23825 bytes) peer=0
+  2026-12-15T23:12:50.943757Z [msghand] [net.cpp:4196] [PushMessage] [net] sending getblocktxn (1982 bytes) peer=0
+  2026-12-15T23:12:50.988278Z [msghand] [net_processing.cpp:3834] [ProcessMessage] [net] received: blocktxn (1431080 bytes) peer=0
+  2026-12-15T23:12:50.994521Z [msghand] [blockencodings.cpp:225] [FillBlock] [cmpctblock] Successfully reconstructed block 0000004d5c6f4939550eaec83d200233918bfc7bf4d2b30ed0883c909bae1521 with 1 txn prefilled, 1984 txn from mempool (incl at least 0 from extra pool) and 1947 txn (1431045 bytes) requested
+  2026-12-15T23:15:21.318459Z [msghand] [net_processing.cpp:3834] [ProcessMessage] [net] received: cmpctblock (23825 bytes) peer=0
+  2026-12-15T23:15:21.319883Z [msghand] [net.cpp:4196] [PushMessage] [net] sending getblocktxn (1991 bytes) peer=0
+  2026-12-15T23:15:21.367187Z [msghand] [net_processing.cpp:3834] [ProcessMessage] [net] received: blocktxn (1437695 bytes) peer=0
+  2026-12-15T23:15:21.373017Z [msghand] [blockencodings.cpp:225] [FillBlock] [cmpctblock] Successfully reconstructed block 000000d677057d4c6b675ca99566442f06378e9ba2694e138a7074cc4dcbf7cc with 1 txn prefilled, 1975 txn from mempool (incl at least 0 from extra pool) and 1956 txn (1437660 bytes) requested
+node 1 log, 'received: tx' lines counted per second of arrival (time count), 8487 transactions in 75 groups:
+  23:05:24 262; 23:05:32 262; 23:05:45 262; 23:05:47 71; 23:05:53 70; 23:06:01 70; 23:06:02 70; 23:06:11 70
+  23:06:14 71; 23:06:18 70; 23:06:22 70; 23:06:29 70; 23:06:35 70; 23:06:44 141; 23:06:48 70; 23:06:58 140
+  23:07:07 140; 23:07:12 71; 23:07:36 280; 23:07:39 70; 23:07:42 70; 23:07:59 211; 23:08:16 233; 23:08:42 351
+  23:08:50 140; 23:08:57 70; 23:09:12 211; 23:09:14 70; 23:09:21 70; 23:09:26 70; 23:09:31 71; 23:09:38 70
+  23:09:46 140; 23:09:56 140; 23:10:05 141; 23:10:12 70; 23:10:31 159; 23:10:37 70; 23:10:41 71; 23:10:46 70
+  23:10:58 140; 23:11:01 71; 23:11:06 70; 23:11:26 280; 23:11:42 211; 23:11:46 70; 23:11:51 70; 23:12:01 141
+  23:12:09 70; 23:12:15 70; 23:12:19 70; 23:12:22 70; 23:12:26 71; 23:12:31 70; 23:12:38 70; 23:12:44 70
+  23:12:53 78; 23:12:57 70; 23:13:01 70; 23:13:06 71; 23:13:21 210; 23:13:29 70; 23:13:43 211; 23:13:49 70
+  23:13:52 72; 23:14:04 140; 23:14:07 25; 23:14:08 45; 23:14:12 70; 23:14:19 71; 23:14:30 140; 23:14:45 211
+  23:14:53 140; 23:14:57 70; 23:15:08 141
+node 1, milliseconds from 'received: cmpctblock' to the 'UpdateTip' line of that block (loopback): 68, 98, 86, 91
+
+node 0 log, 'Transaction rate-limiting backlog' lines (src/net_processing.cpp L2425): 288 in the run.
+inbound = announcements waiting for inbound peers, itok = count bucket, isz = size bucket (bytes); o... = the same for outbound peers.
+every 12th line:
+  2026-12-15T23:05:46.744041Z [http.00] [net_processing.cpp:2425] [ProcessInvBacklog] [net] Transaction rate-limiting backlog inbound=100 itok=-2.0 isz=12124127.2 outbound=1 otok=322.9 osz=13104118.1
+  2026-12-15T23:06:10.831577Z [msghand] [net_processing.cpp:2425] [ProcessInvBacklog] [net] Transaction rate-limiting backlog inbound=435 itok=-15.8 isz=12347892.6 outbound=0 otok=396.3 osz=13803549.1
+  2026-12-15T23:06:34.987868Z [msghand] [net_processing.cpp:2425] [ProcessInvBacklog] [net] Transaction rate-limiting backlog inbound=870 itok=-28.6 isz=12573033.6 outbound=0 otok=331.9 osz=14433654.0
+  2026-12-15T23:06:59.147347Z [msghand] [net_processing.cpp:2425] [ProcessInvBacklog] [net] Transaction rate-limiting backlog inbound=1305 itok=-41.3 isz=12798237.9 outbound=0 otok=267.5 osz=15063917.4
+  2026-12-15T23:07:23.197686Z [msghand] [net_processing.cpp:2425] [ProcessInvBacklog] [net] Transaction rate-limiting backlog inbound=1741 itok=-55.6 isz=13021259.3 outbound=0 otok=198.2 osz=15687988.3
+  2026-12-15T23:07:47.255543Z [msghand] [net_processing.cpp:2425] [ProcessInvBacklog] [net] Transaction rate-limiting backlog inbound=1461 itok=1.2 isz=13296617.0 outbound=0 otok=420.0 osz=16890882.5
+  2026-12-15T23:08:09.612842Z [msghand] [net_processing.cpp:2425] [ProcessInvBacklog] [net] Transaction rate-limiting backlog inbound=623 itok=-59.8 isz=13468872.8 outbound=0 otok=-34.7 osz=17515561.9
+  2026-12-15T23:08:33.672070Z [msghand] [net_processing.cpp:2425] [ProcessInvBacklog] [net] Transaction rate-limiting backlog inbound=866 itok=-4.0 isz=13743522.4 outbound=0 otok=283.4 osz=18333383.5
+  2026-12-15T23:08:57.723965Z [msghand] [net_processing.cpp:2425] [ProcessInvBacklog] [net] Transaction rate-limiting backlog inbound=1302 itok=-17.3 isz=13967310.4 outbound=0 otok=339.2 osz=18958268.5
+  2026-12-15T23:09:21.788233Z [msghand] [net_processing.cpp:2425] [ProcessInvBacklog] [net] Transaction rate-limiting backlog inbound=1737 itok=-31.4 isz=14190610.8 outbound=0 otok=313.2 osz=19583772.1
+  2026-12-15T23:09:45.844687Z [msghand] [net_processing.cpp:2425] [ProcessInvBacklog] [net] Transaction rate-limiting backlog inbound=2172 itok=-45.6 isz=14413754.8 outbound=0 otok=245.2 osz=20208884.6
+  2026-12-15T23:10:09.913629Z [msghand] [net_processing.cpp:2425] [ProcessInvBacklog] [net] Transaction rate-limiting backlog inbound=2084 itok=-59.6 isz=14637148.6 outbound=0 otok=420.0 osz=21219026.5
+  2026-12-15T23:10:33.995968Z [msghand] [net_processing.cpp:2425] [ProcessInvBacklog] [net] Transaction rate-limiting backlog inbound=365 itok=-21.5 isz=14899030.4 outbound=0 otok=202.8 osz=22038003.5
+  2026-12-15T23:10:58.062295Z [msghand] [net_processing.cpp:2425] [ProcessInvBacklog] [net] Transaction rate-limiting backlog inbound=800 itok=-35.5 isz=15122372.1 outbound=0 otok=252.8 osz=22663610.2
+  2026-12-15T23:11:22.127173Z [msghand] [net_processing.cpp:2425] [ProcessInvBacklog] [net] Transaction rate-limiting backlog inbound=1235 itok=-49.6 isz=15345684.5 outbound=0 otok=185.0 osz=23289143.9
+  2026-12-15T23:11:46.189203Z [msghand] [net_processing.cpp:2425] [ProcessInvBacklog] [net] Transaction rate-limiting backlog inbound=1408 itok=-63.8 isz=15568940.0 outbound=0 otok=420.0 osz=24107105.1
+  2026-12-15T23:12:10.356199Z [msghand] [net_processing.cpp:2425] [ProcessInvBacklog] [net] Transaction rate-limiting backlog inbound=1913 itok=-6.4 isz=15845745.0 outbound=0 otok=356.4 osz=24737745.1
+  2026-12-15T23:12:34.421995Z [msghand] [net_processing.cpp:2425] [ProcessInvBacklog] [net] Transaction rate-limiting backlog inbound=2087 itok=-20.5 isz=16069075.9 outbound=0 otok=420.0 osz=25555159.9
+  2026-12-15T23:12:58.519386Z [msghand] [net_processing.cpp:2425] [ProcessInvBacklog] [net] Transaction rate-limiting backlog inbound=114 itok=-41.1 isz=16287893.7 outbound=0 otok=417.9 osz=26567459.1
+  2026-12-15T23:13:22.591224Z [msghand] [net_processing.cpp:2425] [ProcessInvBacklog] [net] Transaction rate-limiting backlog inbound=549 itok=-55.1 isz=16511345.4 outbound=0 otok=364.6 osz=27193341.0
+  2026-12-15T23:13:46.645468Z [msghand] [net_processing.cpp:2425] [ProcessInvBacklog] [net] Transaction rate-limiting backlog inbound=1054 itok=0.6 isz=16785895.4 outbound=0 otok=296.6 osz=27818343.5
+  2026-12-15T23:14:10.703339Z [msghand] [net_processing.cpp:2425] [ProcessInvBacklog] [net] Transaction rate-limiting backlog inbound=1488 itok=-14.6 isz=17008332.7 outbound=0 otok=228.6 osz=28443526.9
+  2026-12-15T23:14:34.775297Z [http.01] [net_processing.cpp:2425] [ProcessInvBacklog] [net] Transaction rate-limiting backlog inbound=1818 itok=-28.6 isz=17231787.4 outbound=1 otok=267.1 osz=29147325.9
+  2026-12-15T23:14:58.860601Z [msghand] [net_processing.cpp:2425] [ProcessInvBacklog] [net] Transaction rate-limiting backlog inbound=2097 itok=-42.4 isz=17455508.0 outbound=0 otok=396.3 osz=29887805.1
+  2026-12-15T23:15:20.920146Z [msghand] [net_processing.cpp:2425] [ProcessInvBacklog] [net] Transaction rate-limiting backlog inbound=1816 itok=-14.5 isz=17690163.8 outbound=0 otok=420.0 osz=30990782.0
+over all 288 lines: inbound backlog max 2365; count bucket (itok) min -64.2 max 16.2; size bucket (isz) min 12112752 max 17690164 bytes

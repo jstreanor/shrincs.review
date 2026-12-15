@@ -1,0 +1,42 @@
+Control B: 150 s interval, default rate, node 0 opens the connection (node 1 is node 0's outbound peer)
+bitcoind built from shrincsnet/bitcoin-dev d8b78453361927175ce9c3c4465bd9294659f26a (subversion /Satoshi:32.1.0/), chain signet,
+two nodes on loopback, clean data directories. Run by the orchestrating agent, 2026-12-15 UTC.
+command: inv_rate_signet.py --blocktime 150 --blocks 3 --outbound
+test started 2026-12-15T23:06:58.101480Z; exit code 0 at 2026-12-15T23:16:58Z
+node 0 options: -signetchallenge=51 -testactivationheight=p2mr@1 -debug=net -debug=cmpctblock -signetblocktime=150
+node 1 options: -signetchallenge=51 -testactivationheight=p2mr@1 -debug=net -debug=cmpctblock -signetblocktime=150
+node 0 sees node 1 as: outbound peer
+spend: signature item 549 B, transaction 735 B, 1017 WU, vsize 255; real signed SHRINCS spend accepted by testmempoolaccept: True;
+       the 3931 transactions fed per interval are standard P2MR spends of exactly that size and weight (fillers, no signature)
+interval between blocks (wall clock, requested): 150 s
+
+Per block. 'known' = transactions of the coming block in node 1's mempool about 6 s before the interval ends;
+'requested' = transactions node 1 asked for with GETBLOCKTXN to rebuild the compact block (from node 1's log).
+
+block height  txs   bytes    weight   slot_s  fed_to_node0  known_by_node1  from_mempool  requested  requested_bytes  blocktxn_bytes_received
+    1    103  3932 2889514  3998635   150.9          3931            3931          3931          0                0                        0
+    2    104  3932 2889514  3998635   159.7          3931            3931          3931          0                0                        0
+    3    105  3932 2889514  3998635   157.0          3931            3931          3931          0                0                        0
+
+mempools after the last block: node 0 0, node 1 0
+
+node 1 log, compact-block lines for the blocks above:
+  2026-12-15T23:11:52.313394Z [msghand] [net_processing.cpp:3834] [ProcessMessage] [net] received: cmpctblock (23825 bytes) peer=0
+  2026-12-15T23:11:52.316053Z [msghand] [blockencodings.cpp:225] [FillBlock] [cmpctblock] Successfully reconstructed block 0000016a3cfd5ecc355853b62a414a315b496ee234a6f23da5ac614a1e3051f2 with 1 txn prefilled, 3931 txn from mempool (incl at least 0 from extra pool) and 0 txn (0 bytes) requested
+  2026-12-15T23:14:31.192932Z [msghand] [net_processing.cpp:3834] [ProcessMessage] [net] received: cmpctblock (23825 bytes) peer=0
+  2026-12-15T23:14:31.197120Z [msghand] [blockencodings.cpp:225] [FillBlock] [cmpctblock] Successfully reconstructed block 000003082e9d2a69088b011c0278a187a3539953d3e03162582650f0c3f61060 with 1 txn prefilled, 3931 txn from mempool (incl at least 0 from extra pool) and 0 txn (0 bytes) requested
+  2026-12-15T23:16:58.469228Z [msghand] [net_processing.cpp:3834] [ProcessMessage] [net] received: cmpctblock (23825 bytes) peer=0
+  2026-12-15T23:16:58.472204Z [msghand] [blockencodings.cpp:225] [FillBlock] [cmpctblock] Successfully reconstructed block 000002ff3f4060c099d895cd3b3788eeb3dd2dd83a22b366030b667cf0c69857 with 1 txn prefilled, 3931 txn from mempool (incl at least 0 from extra pool) and 0 txn (0 bytes) requested
+node 1 log, 'received: tx' lines counted per second of arrival (time count), 11793 transactions in 49 groups:
+  23:09:26 262; 23:09:35 262; 23:09:41 262; 23:09:57 262; 23:09:58 262; 23:10:08 262; 23:10:19 262; 23:10:27 262
+  23:10:32 74; 23:10:34 188; 23:10:44 262; 23:10:52 262; 23:11:00 125; 23:11:01 137; 23:11:12 262; 23:11:20 262
+  23:11:26 263; 23:11:54 262; 23:12:04 262; 23:12:16 262; 23:12:21 262; 23:12:28 262; 23:12:40 262; 23:12:47 262
+  23:12:57 262; 23:13:03 262; 23:13:12 262; 23:13:20 61; 23:13:23 201; 23:13:33 262; 23:13:38 262; 23:13:47 262
+  23:13:55 263; 23:14:33 440; 23:14:34 71; 23:14:37 13; 23:14:42 262; 23:14:51 262; 23:15:00 262; 23:15:07 262
+  23:15:16 262; 23:15:27 262; 23:15:38 262; 23:15:41 262; 23:15:53 262; 23:16:00 262; 23:16:10 262; 23:16:19 262
+  23:16:34 263
+node 1, milliseconds from 'received: cmpctblock' to the 'UpdateTip' line of that block (loopback): 30, 46, 40
+
+node 0 log, 'Transaction rate-limiting backlog' lines (src/net_processing.cpp L2425): 0 in the run.
+inbound = announcements waiting for inbound peers, itok = count bucket, isz = size bucket (bytes); o... = the same for outbound peers.
+  (none: the backlog never reached the size at which the node logs it)
