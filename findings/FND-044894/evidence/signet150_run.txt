@@ -1,0 +1,60 @@
+Run of recent_confirmed_filter_signet.py by the orchestrating agent, 2026-12-15 22:11 to 22:33 UTC, local custom signet,
+bitcoind built from shrincsnet/bitcoin-dev d8b78453361927175ce9c3c4465bd9294659f26a, default options, clean data directory.
+Result: Tests successful.
+
+node: /Satoshi:32.1.0(testnode0)/ chain signet, challenge 51
+node options: -signetchallenge=51 -signetblocktime=150 -testactivationheight=p2mr@1 -debug=net -debug=txpackages -debug=mempoolrej
+  2026-12-15T22:11:04.730977Z [init] [common/args.cpp:994] [logArgsPrefix] Command-line arg: signetblocktime="150"
+  2026-12-15T22:11:04.627578Z [init] [kernel/chainparams.cpp:504] [SigNetParams] Signet with challenge 51
+peers of the node: [{"addr": "127.0.0.1:33492", "inbound": true, "subver": "/python-p2p-tester:0.0.3/"}]
+wall seconds between full blocks: 150.0
+spend: signature item 549 B, transaction 735 B (94 B without witness), 1017 WU, vsize 255; real spend standard: True; filler standard: True
+filter: CRollingBloomFilter(48000, 1e-6), 24000 entries per generation; insertions before full block 1: 16136; per full block: 7864; total: 86912
+
+full blocks (n, height, transactions, bytes, weight, header time minus that of block 1, wall seconds since block 1 was requested):
+   1  108  3932  2889514  3998635      0      2.0
+   2  109  3932  2889514  3998635    152    153.9
+   3  110  3932  2889514  3998635    299    301.3
+   4  111  3932  2889514  3998635    454    455.9
+   5  112  3932  2889514  3998635    607    609.1
+   6  113  3932  2889514  3998635    752    753.8
+   7  114  3932  2889514  3998635    903    905.2
+   8  115  3932  2889514  3998635   1049   1051.0
+   9  116  3932  2889514  3998635   1199   1201.3
+
+After each full block the peer announced the four marker transactions of block 1 again (inv, MSG_WTX).
+GETDATA received for:
+  after block  1 ( 0 full blocks after block 1): none
+  after block  2 ( 1 full blocks after block 1): none
+  after block  3 ( 2 full blocks after block 1): none
+  after block  4 ( 3 full blocks after block 1): none
+  after block  5 ( 4 full blocks after block 1): none
+  after block  6 ( 5 full blocks after block 1): none
+  after block  7 ( 6 full blocks after block 1): none
+  after block  8 ( 7 full blocks after block 1): first_real_shrincs, second_output_spent_later, middle, last
+  after block  9 ( 8 full blocks after block 1): none
+
+markers (wtxid insertion index -> index of the insertion that wipes it; predicted / observed block; seconds after block 1):
+  first_real_shrincs         16139 -> 72000  predicted 8 observed 8  wall 1051.1 s  header time 1049 s  in orphanage afterwards: False
+      wtxid c9c86807bf033227e1c116a01f28e23613f09197a1a0661293ff035769696aa5
+      [msghand] [net_processing.cpp:4405] [ProcessMessage] [net] got inv: wtx c9c86807bf033227e1c116a01f28e23613f09197a1a0661293ff035769696aa5 new peer=0
+      [msghand] [node/txdownloadman_impl.cpp:278] [GetRequestsToSend] [net] Requesting wtx c9c86807bf033227e1c116a01f28e23613f09197a1a0661293ff035769696aa5 peer=0
+      [msghand] [net_processing.cpp:3386] [ProcessInvalidTx] [mempoolrej] f932ae637d9b9d380186b68512e3952389a79ab70f20a7a4ecceceea69d9937e (wtxid=c9c86807bf033227e1c116a01f28e23613f09197a1a0661293ff035769696aa5) from peer=0 was not accepted: txn-already-known
+  second_output_spent_later  16141 -> 72000  predicted 8 observed 8  wall 1051.1 s  header time 1049 s  in orphanage afterwards: True
+      wtxid cf03d19cc07ef57ad848424450d8aa2182939d4952ffea7943a3544c1c1a4b21
+      [msghand] [net_processing.cpp:3386] [ProcessInvalidTx] [mempoolrej] e6cb53b3037196c1b1e5909b0c365d75d30be823e0ae88339dfbf65b617c11d2 (wtxid=cf03d19cc07ef57ad848424450d8aa2182939d4952ffea7943a3544c1c1a4b21) from peer=0 was not accepted: bad-txns-inputs-missingorspent
+      [msghand] [node/txdownloadman_impl.cpp:263] [MaybeAddOrphanResolutionCandidate] [txpackages] added peer=0 as a candidate for resolving orphan cf03d19cc07ef57ad848424450d8aa2182939d4952ffea7943a3544c1c1a4b21
+      [msghand] [node/txorphanage.cpp:341] [AddTx] [txpackages] stored orphan tx e6cb53b3037196c1b1e5909b0c365d75d30be823e0ae88339dfbf65b617c11d2 (wtxid=cf03d19cc07ef57ad848424450d8aa2182939d4952ffea7943a3544c1c1a4b21), weight: 1017 (mapsz 1 outsz 1)
+  middle                     20069 -> 72000  predicted 8 observed 8  wall 1051.1 s  header time 1049 s  in orphanage afterwards: False
+      wtxid 6c58ab05e6efefecda31129feb636a5b8617c7ff3bfdf5e73be445bf8dd9fc17
+      [msghand] [net_processing.cpp:4405] [ProcessMessage] [net] got inv: wtx 6c58ab05e6efefecda31129feb636a5b8617c7ff3bfdf5e73be445bf8dd9fc17 new peer=0
+      [msghand] [node/txdownloadman_impl.cpp:278] [GetRequestsToSend] [net] Requesting wtx 6c58ab05e6efefecda31129feb636a5b8617c7ff3bfdf5e73be445bf8dd9fc17 peer=0
+      [msghand] [net_processing.cpp:3386] [ProcessInvalidTx] [mempoolrej] 02a077844e6324a43c7aedfc8c52838043e728dbb976402d7b8240cc6e04e3b7 (wtxid=6c58ab05e6efefecda31129feb636a5b8617c7ff3bfdf5e73be445bf8dd9fc17) from peer=0 was not accepted: txn-already-known
+  last                       23999 -> 72000  predicted 8 observed 8  wall 1051.1 s  header time 1049 s  in orphanage afterwards: False
+      wtxid 69bb2db63e1d7f5b026221d4aceb33c04a652102f7c63d32279e276de8c23bf8
+      [msghand] [net_processing.cpp:4405] [ProcessMessage] [net] got inv: wtx 69bb2db63e1d7f5b026221d4aceb33c04a652102f7c63d32279e276de8c23bf8 new peer=0
+      [msghand] [node/txdownloadman_impl.cpp:278] [GetRequestsToSend] [net] Requesting wtx 69bb2db63e1d7f5b026221d4aceb33c04a652102f7c63d32279e276de8c23bf8 peer=0
+      [msghand] [net_processing.cpp:3386] [ProcessInvalidTx] [mempoolrej] e3daedfa7509edb7f5b692900efb8335967f9eafcf99b8fd6735a232a92b6411 (wtxid=69bb2db63e1d7f5b026221d4aceb33c04a652102f7c63d32279e276de8c23bf8) from peer=0 was not accepted: txn-already-known
+
+other GETDATA from the node: [{"type": 1073741825, "hash": "b04f8f12d356c2870e5ba2521afc93fec2e131054410ac81de0f44a915af6b45"}]  (type 1073741825 = MSG_WITNESS_TX by txid: the parent of the stored orphan)
+orphanage at end: [{"txid": "e6cb53b3037196c1b1e5909b0c365d75d30be823e0ae88339dfbf65b617c11d2", "wtxid": "cf03d19cc07ef57ad848424450d8aa2182939d4952ffea7943a3544c1c1a4b21", "bytes": 735, "vsize": 255, "vsize_bip141": 255, "weight": 1017, "from": [0]}]

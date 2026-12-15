@@ -1,0 +1,68 @@
+Run of recent_confirmed_extra_pool.py (which runs recent_confirmed_filter.py first) by the orchestrating agent,
+2026-12-15 about 22:11 UTC, regtest, bitcoind built from shrincsnet/bitcoin-dev d8b78453361927175ce9c3c4465bd9294659f26a,
+options --before 16136, clean data directory. Result: Tests successful.
+
+node: /Satoshi:32.1.0(testnode0)/ chain regtest
+spend: signature item 549 B, transaction 735 B (94 B without witness), 1017 WU, vsize 255; real spend standard: True; filler standard: True
+filter: CRollingBloomFilter(48000, 1e-6), 24000 entries per generation; insertions before full block 1: 16136; per full block: 7864; total: 102640
+
+full blocks (n, height, transactions, bytes, weight):
+   1  217  3932  2889515  3998639
+   2  218  3932  2889515  3998639
+   3  219  3932  2889515  3998639
+   4  220  3932  2889515  3998639
+   5  221  3932  2889515  3998639
+   6  222  3932  2889515  3998639
+   7  223  3932  2889515  3998639
+   8  224  3932  2889515  3998639
+   9  225  3932  2889515  3998639
+  10  226  3932  2889515  3998639
+  11  227  3932  2889515  3998639
+
+After each full block the peer announced the four marker transactions of block 1 again (inv, MSG_WTX).
+GETDATA received for:
+  after block  1 ( 0 full blocks after block 1): none
+  after block  2 ( 1 full blocks after block 1): none
+  after block  3 ( 2 full blocks after block 1): none
+  after block  4 ( 3 full blocks after block 1): none
+  after block  5 ( 4 full blocks after block 1): none
+  after block  6 ( 5 full blocks after block 1): none
+  after block  7 ( 6 full blocks after block 1): none
+  after block  8 ( 7 full blocks after block 1): first_real_shrincs, second_output_spent_later, middle, last
+  after block  9 ( 8 full blocks after block 1): none
+  after block 10 ( 9 full blocks after block 1): none
+  after block 11 (10 full blocks after block 1): none
+
+markers (wtxid insertion index -> index of the insertion that wipes it; predicted / observed block of the first GETDATA):
+  first_real_shrincs         16139 -> 72000  remembered for 55861 insertions  predicted 8 observed 8  in orphanage afterwards: False
+      wtxid 395755ce13e2bca7bd53e0e5a54c518077ab784db9ce252cc022c1dc5d56111c
+      [msghand] [net_processing.cpp:4405] [ProcessMessage] [net] got inv: wtx 395755ce13e2bca7bd53e0e5a54c518077ab784db9ce252cc022c1dc5d56111c new peer=0
+      [msghand] [node/txdownloadman_impl.cpp:278] [GetRequestsToSend] [net] Requesting wtx 395755ce13e2bca7bd53e0e5a54c518077ab784db9ce252cc022c1dc5d56111c peer=0
+      [msghand] [net_processing.cpp:3386] [ProcessInvalidTx] [mempoolrej] 4c21ecef1ed46b19283c1e6dcd09f15e38f77c00086e4ce72e380210b6b17a86 (wtxid=395755ce13e2bca7bd53e0e5a54c518077ab784db9ce252cc022c1dc5d56111c) from peer=0 was not accepted: txn-already-known
+  second_output_spent_later  16141 -> 72000  remembered for 55859 insertions  predicted 8 observed 8  in orphanage afterwards: True
+      wtxid 2457f47f6df38aa02ebd231881e77d23cc0afcfa5ecab8ceaba8078fd0c43b14
+      [msghand] [net_processing.cpp:3386] [ProcessInvalidTx] [mempoolrej] f0422459748c0ca91436a264fff36098ff6fbabbeee657c220892acc72fe23eb (wtxid=2457f47f6df38aa02ebd231881e77d23cc0afcfa5ecab8ceaba8078fd0c43b14) from peer=0 was not accepted: bad-txns-inputs-missingorspent
+      [msghand] [node/txdownloadman_impl.cpp:263] [MaybeAddOrphanResolutionCandidate] [txpackages] added peer=0 as a candidate for resolving orphan 2457f47f6df38aa02ebd231881e77d23cc0afcfa5ecab8ceaba8078fd0c43b14
+      [msghand] [node/txorphanage.cpp:341] [AddTx] [txpackages] stored orphan tx f0422459748c0ca91436a264fff36098ff6fbabbeee657c220892acc72fe23eb (wtxid=2457f47f6df38aa02ebd231881e77d23cc0afcfa5ecab8ceaba8078fd0c43b14), weight: 1017 (mapsz 1 outsz 1)
+  middle                     20069 -> 72000  remembered for 51931 insertions  predicted 8 observed 8  in orphanage afterwards: False
+      wtxid e4a0277905f94abdea26bb7e250fac4afbc23b41fa9766b61dc2417c33b56544
+      [msghand] [net_processing.cpp:4405] [ProcessMessage] [net] got inv: wtx e4a0277905f94abdea26bb7e250fac4afbc23b41fa9766b61dc2417c33b56544 new peer=0
+      [msghand] [node/txdownloadman_impl.cpp:278] [GetRequestsToSend] [net] Requesting wtx e4a0277905f94abdea26bb7e250fac4afbc23b41fa9766b61dc2417c33b56544 peer=0
+      [msghand] [net_processing.cpp:3386] [ProcessInvalidTx] [mempoolrej] 71604cbe8ac34ed47db2acd15b39089544bb98ac95f4b83a29abb525afb31417 (wtxid=e4a0277905f94abdea26bb7e250fac4afbc23b41fa9766b61dc2417c33b56544) from peer=0 was not accepted: txn-already-known
+  last                       23999 -> 72000  remembered for 48001 insertions  predicted 8 observed 8  in orphanage afterwards: False
+      wtxid 3198b000e66b0bcae398356bbb0cbb5d34281267979bb5f99bd67e1ab9a9cfbc
+      [msghand] [net_processing.cpp:4405] [ProcessMessage] [net] got inv: wtx 3198b000e66b0bcae398356bbb0cbb5d34281267979bb5f99bd67e1ab9a9cfbc new peer=0
+      [msghand] [node/txdownloadman_impl.cpp:278] [GetRequestsToSend] [net] Requesting wtx 3198b000e66b0bcae398356bbb0cbb5d34281267979bb5f99bd67e1ab9a9cfbc peer=0
+      [msghand] [net_processing.cpp:3386] [ProcessInvalidTx] [mempoolrej] 99c3cc0f29d97beced9401f428542b9dd80e71eda31ac3567031ae59f4acdd9d (wtxid=3198b000e66b0bcae398356bbb0cbb5d34281267979bb5f99bd67e1ab9a9cfbc) from peer=0 was not accepted: txn-already-known
+
+other GETDATA from the node: [{"type": 1073741825, "hash": "ea6ac9380de4cc2112c66a326c7298acace3051876f7c975778846a9dd9ed6fa"}]  (type 1073741825 = MSG_WITNESS_TX by txid: the parent of the stored orphan)
+orphanage at end: [{"txid": "f0422459748c0ca91436a264fff36098ff6fbabbeee657c220892acc72fe23eb", "wtxid": "2457f47f6df38aa02ebd231881e77d23cc0afcfa5ecab8ceaba8078fd0c43b14", "bytes": 735, "vsize": 255, "vsize_bip141": 255, "weight": 1017, "from": [0]}]
+
+Extra-pool check (same run): a compact block listing the four re-downloaded transactions and one control
+transaction that was never sent to the node. Mempool size 0.
+  GETBLOCKTXN indexes requested: [5] (index 5 is the control)
+  [msghand] [blockencodings.cpp:225] [FillBlock] [cmpctblock] Successfully reconstructed block 22f190c042c56868193dfa792b3571af032ba5499b91ebb79e99a2ac8305375e with 1 txn prefilled, 4 txn from mempool (incl at least 4 from extra pool) and 1 txn (735 bytes) requested
+  [msghand] [blockencodings.cpp:228] [FillBlock] [cmpctblock] Reconstructed block 22f190c042c56868193dfa792b3571af032ba5499b91ebb79e99a2ac8305375e required tx ccba219d7d7948c37c34054803933929f19e45e23729b3465af3b3199c9382de
+  [msghand] [validationinterface.cpp:270] [BlockChecked] [validation] BlockChecked: block hash=22f190c042c56868193dfa792b3571af032ba5499b91ebb79e99a2ac8305375e state=bad-txns-BIP30, tried to overwrite transaction
+  The block is not valid (it repeats confirmed transactions) and the tip did not change: True. It only shows which
+  transactions the node could supply from its own memory.
